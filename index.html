@@ -230,7 +230,7 @@
     padding: 7.75px 10.75px 6.125px 14.875px; border-radius: 2px; background: linear-gradient(#e2c06a, #a9832f); /* measured centring, then 0.5px lower by eye */
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 2px rgba(0, 0, 0, .35);
   }
-  .wm-backee { display: block; height: 24px; width: auto; }
+  .wm-backee, .wm-watchee { display: block; height: 24px; width: auto; } /* Watchee's box is 32.45 units tall, as Backee's (no descender) */
 
   /* ---- Profiles: one per app, words and picture side by side, sides alternating ---- */
   .profiles { padding-block: 16px 8px; }
@@ -519,6 +519,26 @@
           <span class="tag">Windows 10 and 11</span>
         </div>
       </article>
+      <article class="card" data-scrub data-coming>
+        <span class="nf">Coming</span>
+        <div class="app-head">
+          <img class="inset" src="/support/assets/watchee-v1.svg" alt="" width="56" height="56">
+          <div>
+            <h3>
+              <picture>
+                <source srcset="/support/assets/watchee-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+                <img class="wm wm-watchee" src="/support/assets/watchee-wordmark-light.svg" alt="Watchee" height="24">
+              </picture>
+            </h3>
+          </div>
+        </div>
+        <p>A security camera from the webcam you already have. It watches the parts of the view you choose, records only when something moves, and keeps a history of the vehicles and licence plates it sees.</p>
+        <div class="row">
+          <span class="soon">In development</span>
+          <a class="btn" href="#watchee">Details</a>
+          <span class="tag">Windows 10 and 11</span>
+        </div>
+      </article>
       <article class="card" data-scrub>
         <div class="app-head">
           <img src="/support/assets/deskside-radio.png" alt="" width="56" height="56">
@@ -775,6 +795,35 @@
         <picture class="pic">
           <source srcset="/support/assets/removee-screenshot-dark.webp" media="(prefers-color-scheme: dark)">
           <img src="/support/assets/removee-screenshot.webp" alt="Removee after an app's own uninstaller has run: 87 leftover items in groups, each with the reason it is listed, and a Remove 87 items button" loading="lazy" width="1100" height="700">
+        </picture>
+      </figure>
+    </section>
+    <section class="profile" id="watchee" aria-labelledby="watchee-h">
+      <div class="copy" data-scrub>
+        <p class="eyebrow">In development<span class="sep">/</span>Windows 10 and 11</p>
+        <div class="app-head">
+          <img class="inset" src="/support/assets/watchee-v1.svg" alt="" width="56" height="56">
+          <h3 id="watchee-h">
+            <picture>
+              <source srcset="/support/assets/watchee-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+              <img class="wm wm-watchee" src="/support/assets/watchee-wordmark-light.svg" alt="Watchee" height="24">
+            </picture>
+          </h3>
+        </div>
+        <p class="pitch">A security camera from the webcam you already have.</p>
+        <ul class="feats">
+          <li data-scrub>Paint the parts of the view to watch. A change of light is not mistaken for motion.</li>
+          <li data-scrub>Records only while something moves, with a few seconds before and after, as small video files.</li>
+          <li data-scrub>Tells you when motion starts, and keeps a history of the vehicles and licence plates it sees.</li>
+        </ul>
+        <div class="row">
+          <span class="soon">In development</span>
+        </div>
+      </div>
+      <figure data-scrub class="shot window">
+        <picture class="pic">
+          <source srcset="/support/assets/watchee-screenshot-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/support/assets/watchee-screenshot.webp" alt="Watchee's Live page watching a parking area, with two zones outlined over the parked cars and the road" loading="lazy" width="960" height="640">
         </picture>
       </figure>
     </section>
