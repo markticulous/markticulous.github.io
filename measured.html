@@ -105,7 +105,7 @@
   .app-head > img.inset { margin-right: -3.5px; } /* the v1 SVG icons draw their tile 3.5px inside the box; 14px from tile edge to wordmark, as on the hub */
   .wm { display: block; width: auto; }
   .wm-clipee, .wm-peekee, .wm-findee { height: 33px; margin-bottom: -9px; } /* same letter scale as Backee; the -9px leaves the p's descender out when centring on the icon */
-  .wm-backee { height: 24px; }
+  .wm-backee, .wm-watchee { height: 24px; }
   .facts { margin: 0 0 16px; color: var(--text2); font-size: 14px; }
   .facts b { color: var(--text); font-weight: 600; }
   .tablewrap { overflow-x: auto; }
@@ -173,7 +173,7 @@
   <p class="hub-back"><a id="hub-back" href="/">&larr; Back to Apps Hub</a></p>
   <section class="legend" aria-labelledby="legend-h">
     <h2 id="legend-h">How to read the tables</h2>
-    <p>Every app is measured on the same eight rows, in four groups. Each row has a limit, and the app passes only when its result is within that limit.</p>
+    <p>Every app is measured on the same eight rows, in four groups, plus a row of its own where an app does heavy work now and then. Each row has a limit, and the app passes only when its result is within that limit.</p>
     <div class="legend-grid">
       <div>
         <h3>Small to install</h3>
@@ -226,8 +226,8 @@
 </div>
 
 <script>
-  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg' };
-  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24 }; // drawn wordmark height in px, as on the hub cards
+  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg', watchee: '/support/assets/watchee-v1.svg' };
+  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24, watchee: 24 }; // drawn wordmark height in px, as on the hub cards
   const NAMES = {
     S1: 'Size on your disk once installed',
     R1: 'Processor time while it waits (per quiet minute)',
@@ -236,7 +236,8 @@
     U2: 'Time to appear, after that',
     U3: 'Cost of its own background work',
     G2: 'Memory reserved after you have used it',
-    G3: 'Memory growth after opening it 20 times'
+    G3: 'Memory growth after opening it 20 times',
+    T1: 'Making a day\'s timelapse'
   };
   // Seals link to measured.html#<app>, so arriving with a hash means the Apps section; the hub's Modest and Mighty link has none, so it goes back to the top.
   if (location.hash) document.getElementById('hub-back').href = '/#apps';
