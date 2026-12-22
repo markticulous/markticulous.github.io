@@ -1050,7 +1050,22 @@
   addEventListener('scroll', placeTop, { passive: true });
   addEventListener('resize', placeTop);
   placeTop();
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: quiet.matches ? 'auto' : 'smooth' }));
+  // Our own ease in and out, as the brand bible's contents list (rule B7.2): the browser's 'smooth' has no such curve and jumps when it likes.
+  // A wheel, touch, or key press during the ride hands the page back to the reader.
+  let ride = 0;
+  const glide = (x) => x < 0.4 ? 0.5 * (x / 0.4) ** 2 : 1 - 0.5 * ((1 - x) / 0.6) ** 4;
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => cancelAnimationFrame(ride), { passive: true });
+  toTop.addEventListener('click', () => {
+    cancelAnimationFrame(ride);
+    if (quiet.matches) { scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const from = scrollY, ms = Math.min(1300, 700 + from / 6); let t0 = null;
+    const step = (now) => {
+      t0 ??= now; const p = Math.min(1, (now - t0) / ms);
+      scrollTo({ top: from * (1 - glide(p)), behavior: 'instant' });
+      if (p < 1) ride = requestAnimationFrame(step);
+    };
+    ride = requestAnimationFrame(step);
+  });
 
   // Scroll-linked motion, in both directions. --bp (0 to 1 over the first 520px) shrinks the panel and separates the hero's layers.
   // Every [data-scrub] element gets --t: 0 while its top is at the bottom of the screen, 1 once it is a set way up, eased.
