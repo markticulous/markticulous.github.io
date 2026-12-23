@@ -104,7 +104,7 @@
   /* The app's drawn wordmark, never typed text (brand bible, Wordmark), at the same sizes as the hub cards. */
   .app-head > img.inset { margin-right: -3.5px; } /* the v1 SVG icons draw their tile 3.5px inside the box; 14px from tile edge to wordmark, as on the hub */
   .wm { display: block; width: auto; }
-  .wm-clipee, .wm-peekee, .wm-findee { height: 33px; margin-bottom: -9px; } /* same letter scale as Backee; the -9px leaves the p's descender out when centring on the icon */
+  .wm-clipee, .wm-peekee, .wm-findee, .wm-removee { height: 33px; margin-bottom: -9px; } /* same letter scale as Backee; the -9px leaves the p's descender out when centring on the icon */
   .wm-backee, .wm-watchee { height: 24px; }
   .facts { margin: 0 0 16px; color: var(--text2); font-size: 14px; }
   .facts b { color: var(--text); font-weight: 600; }
@@ -165,7 +165,7 @@
     </header>
     <h1>Measured</h1>
     <p class="lede"><strong>Modest and Mighty</strong> is a Markticulous promise that an app stays out of your PC&rsquo;s way: small to install, quiet while it waits, quick when you call it, and tidy when you are done. An app wears the seal only when every row of its bench run is within the limit.</p>
-    <p class="lede">Every number below comes from the app&rsquo;s own bench run, on the release and the PC named in its section. Nothing here is estimated.</p>
+    <p class="lede">Every result in the tables comes from the app&rsquo;s own bench run, on the release and the PC named in its section. Nothing in the tables is estimated.</p>
   </div>
 </div>
 
@@ -226,8 +226,8 @@
 </div>
 
 <script>
-  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg', watchee: '/support/assets/watchee-v1.svg' };
-  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24, watchee: 24 }; // drawn wordmark height in px, as on the hub cards
+  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg', removee: '/support/assets/removee-v1.svg', watchee: '/support/assets/watchee-v1.svg' };
+  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24, removee: 33, watchee: 24 }; // drawn wordmark height in px, as on the hub cards
   const NAMES = {
     S1: 'Size on your disk once installed',
     R1: 'Processor time while it waits (per quiet minute)',
@@ -237,6 +237,8 @@
     U3: 'Cost of its own background work',
     G2: 'Memory reserved after you have used it',
     G3: 'Memory growth after opening it 20 times',
+    G3o: 'The same, with a scan for leftovers each time',
+    G3i: 'The same, with a very large install record opened each time',
     T1: 'Making a day\'s timelapse'
   };
   // Seals link to measured.html#<app>, so arriving with a hash means the Apps section; the hub's Modest and Mighty link has none, so it goes back to the top.
@@ -266,6 +268,7 @@
       const facts = el('p', null, 'facts');
       const bit = (label, value) => { facts.append(el('b', label + ' '), document.createTextNode(value + '. ')); };
       bit('Version measured:', app.version); bit('Date:', when(app.measuredUtc)); bit('Test PC:', app.cpu + ', ' + app.os);
+      if (app.testing) bit('Testing up to ' + when(app.testing.until) + ':', 'about ' + app.testing.automatedHours + ' hours of automated runs and about ' + app.testing.byHandHours + ' hours by hand, counted from the work logs');
       sec.append(facts);
 
       const wrap = el('div', null, 'tablewrap'), table = el('table');
