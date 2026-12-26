@@ -230,6 +230,7 @@
     padding: 7.75px 10.75px 6.125px 14.875px; border-radius: 2px; background: linear-gradient(#e2c06a, #a9832f); /* measured centring, then 0.5px lower by eye */
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 2px rgba(0, 0, 0, .35);
   }
+  .wm-upsee { display: block; height: 23.25px; width: auto; margin: 0 0 -9px -1.5px; } /* same letter scale: its box is 31.45 units tall; -9px leaves the p's descender out when centring, -1.5px is the u's side bearing */
   .wm-backee, .wm-watchee { display: block; height: 24px; width: auto; } /* Watchee's box is 32.45 units tall, as Backee's (no descender) */
 
   /* ---- Profiles: one per app, words and picture side by side, sides alternating ---- */
@@ -551,6 +552,26 @@
           </div>
         </div>
       </article>
+      <article class="card" data-scrub data-coming>
+        <span class="nf">Coming</span>
+        <div class="app-head">
+          <img class="inset" src="/support/assets/upsee-v1.svg" alt="" width="56" height="56">
+          <div>
+            <h3>
+              <picture>
+                <source srcset="/support/assets/upsee-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+                <img class="wm wm-upsee" src="/support/assets/upsee-wordmark-light.svg" alt="Upsee" height="24">
+              </picture>
+            </h3>
+          </div>
+        </div>
+        <p>Keeps an eye on the battery backup (UPS) your PC is plugged into. See the load and the time left, get a history of every outage, and have the PC sleep or shut down before the battery runs out.</p>
+        <div class="row">
+          <span class="soon">In development</span>
+          <a class="btn" href="#upsee">Details</a>
+          <span class="tag">Windows 10 and 11</span>
+        </div>
+      </article>
       <article class="card" data-scrub>
         <div class="app-head">
           <img src="/support/assets/deskside-radio.png" alt="" width="56" height="56">
@@ -869,6 +890,37 @@
         <picture class="pic">
           <source srcset="/support/assets/watchee-screenshot-dark.webp" media="(prefers-color-scheme: dark)">
           <img src="/support/assets/watchee-screenshot.webp" alt="Watchee's Live page watching a parking area, with two zones outlined over the parked cars and the road" loading="lazy" width="960" height="640">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="profile" id="upsee" aria-labelledby="upsee-h">
+      <div class="copy" data-scrub>
+        <p class="eyebrow">In development<span class="sep">/</span>Windows 10 and 11</p>
+        <div class="app-head">
+          <img class="inset" src="/support/assets/upsee-v1.svg" alt="" width="56" height="56">
+          <h3 id="upsee-h">
+            <picture>
+              <source srcset="/support/assets/upsee-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
+              <img class="wm wm-upsee" src="/support/assets/upsee-wordmark-light.svg" alt="Upsee" height="24">
+            </picture>
+          </h3>
+        </div>
+        <p class="pitch">Know what your battery backup is doing, before the lights go out.</p>
+        <ul class="feats">
+          <li data-scrub>The load, the time left, and the charge, live from the UPS over its USB cable.</li>
+          <li data-scrub>A history of every outage, with how long it lasted and how low the battery went.</li>
+          <li data-scrub>Load, voltage, and energy by the day, week, month, or year.</li>
+          <li data-scrub>Can have the PC sleep, hibernate, or shut down before the battery runs out.</li>
+        </ul>
+        <div class="row">
+          <span class="soon">In development</span>
+        </div>
+      </div>
+      <figure data-scrub class="shot window">
+        <picture class="pic">
+          <source srcset="/support/assets/upsee-screenshot-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/support/assets/upsee-screenshot.webp" alt="Upsee's Overview page: on mains, a load of 153 W, 16 minutes of runtime, a full battery, and a graph of the last 15 minutes" loading="lazy" width="1418" height="1039">
         </picture>
       </figure>
     </section>
