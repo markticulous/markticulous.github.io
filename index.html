@@ -552,8 +552,8 @@
           </div>
         </div>
       </article>
-      <article class="card" data-scrub data-coming>
-        <span class="nf">Coming</span>
+      <article class="card" data-scrub data-new-since="2026-12-30">
+        <span class="nf">New</span>
         <div class="app-head">
           <img class="inset" src="/support/assets/upsee-v1.svg" alt="" width="56" height="56">
           <div>
@@ -565,11 +565,16 @@
             </h3>
           </div>
         </div>
-        <p>Keeps an eye on the battery backup (UPS) your PC is plugged into. See the load and the time left, get a history of every outage, and have the PC sleep or shut down before the battery runs out.</p>
-        <div class="row">
-          <span class="soon">In development</span>
-          <a class="btn" href="#upsee">Details</a>
-          <span class="tag">Windows 10 and 11</span>
+        <p>Keeps an eye on the battery backup (UPS) your PC is plugged into. See the load and the time left, get a history of every outage, and have the PC sleep or shut down before the battery runs out. Now in public beta.</p>
+        <div class="foot">
+          <div class="row pair">
+            <a class="btn accent" href="https://github.com/markticulous/Upsee/releases/latest" rel="noopener">Download</a>
+            <a class="btn" href="#upsee">Details</a>
+          </div>
+          <div class="row links">
+            <a class="lnk" href="/support/guides/upsee/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 2.5h4a2 2 0 0 1 1.5.7 2 2 0 0 1 1.5-.7h4v10h-4a1.5 1.5 0 0 0-1.5 1.5A1.5 1.5 0 0 0 6.5 12.5h-4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 3.2V14" stroke="currentColor" stroke-width="1.2"/></svg>User Guide</a>
+            <span class="tag" data-release="markticulous/Upsee">Windows 10 and 11</span>
+          </div>
         </div>
       </article>
       <article class="card" data-scrub>
@@ -896,7 +901,7 @@
 
     <section class="profile" id="upsee" aria-labelledby="upsee-h">
       <div class="copy" data-scrub>
-        <p class="eyebrow">In development<span class="sep">/</span>Windows 10 and 11</p>
+        <p class="eyebrow">Public beta<span class="sep">/</span>Windows 10 and 11</p>
         <div class="app-head">
           <img class="inset" src="/support/assets/upsee-v1.svg" alt="" width="56" height="56">
           <h3 id="upsee-h">
@@ -912,15 +917,22 @@
           <li data-scrub>A history of every outage, with how long it lasted and how low the battery went.</li>
           <li data-scrub>Load, voltage, and energy by the day, week, month, or year.</li>
           <li data-scrub>Can have the PC sleep, hibernate, or shut down before the battery runs out.</li>
+          <li data-scrub>For UPSes that follow the USB standard for battery backups. Tried on one CyberPower model so far, so reports on others are welcome.</li>
         </ul>
-        <div class="row">
-          <span class="soon">In development</span>
+        <div class="row pair">
+          <a class="btn accent" href="https://github.com/markticulous/Upsee/releases/latest" rel="noopener">Download</a>
+          <a class="btn" href="/support/guides/upsee/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 2.5h4a2 2 0 0 1 1.5.7 2 2 0 0 1 1.5-.7h4v10h-4a1.5 1.5 0 0 0-1.5 1.5A1.5 1.5 0 0 0 6.5 12.5h-4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 3.2V14" stroke="currentColor" stroke-width="1.2"/></svg>User Guide</a>
+        </div>
+        <div class="row links">
+          <a class="lnk" href="https://github.com/markticulous/Upsee/releases" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z M6 7h4.5 M6 9.5h4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Release notes</a>
+          <a class="lnk" href="/support/upsee-privacy.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Privacy policy</a>
+          <a class="lnk" href="/site-terms.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v11 M5 13.5h6 M3 5h10 M3 5l-1.5 4h3z M13 5l-1.5 4h3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Terms</a>
         </div>
       </div>
       <figure data-scrub class="shot window">
         <picture class="pic">
           <source srcset="/support/assets/upsee-screenshot-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="/support/assets/upsee-screenshot.webp" alt="Upsee's Overview page: on mains, a load of 153 W, 16 minutes of runtime, a full battery, and a graph of the last 15 minutes" loading="lazy" width="1418" height="1039">
+          <img src="/support/assets/upsee-screenshot.webp" alt="Upsee's Overview page: on mains, a load of 189 W, 16 minutes of runtime, a full battery, a graph of the last 15 minutes, and the devices on the battery outlets" loading="lazy" width="1422" height="1332">
         </picture>
       </figure>
     </section>
@@ -1010,7 +1022,7 @@
 
 <script>
   // ?app=clipee -> "Thanks for using Clipee." Only known slugs are used; nothing from the address is inserted as HTML.
-  const APPS = { clipee: 'Clipee', 'deskside-radio': 'Deskside Radio', backee: 'Backee', peekee: 'Peekee', findee: 'Findee' };
+  const APPS = { clipee: 'Clipee', 'deskside-radio': 'Deskside Radio', backee: 'Backee', peekee: 'Peekee', findee: 'Findee', upsee: 'Upsee' };
   const slug = new URLSearchParams(location.search).get('app');
   if (slug && Object.prototype.hasOwnProperty.call(APPS, slug)) {
     document.getElementById('from-text').textContent = 'Thanks for using ' + APPS[slug] + '.';

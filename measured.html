@@ -106,6 +106,7 @@
   .wm { display: block; width: auto; }
   .wm-clipee, .wm-peekee, .wm-findee, .wm-removee { height: 33px; margin-bottom: -9px; } /* same letter scale as Backee; the -9px leaves the p's descender out when centring on the icon */
   .wm-backee, .wm-watchee { height: 24px; }
+  .wm-upsee { height: 23.25px; margin: 0 0 -9px -1.5px; } /* as on the hub card: its p descends too */
   .facts { margin: 0 0 16px; color: var(--text2); font-size: 14px; }
   .facts b { color: var(--text); font-weight: 600; }
   .tablewrap { overflow-x: auto; }
@@ -226,8 +227,8 @@
 </div>
 
 <script>
-  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg', removee: '/support/assets/removee-v1.svg', watchee: '/support/assets/watchee-v1.svg' };
-  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24, removee: 33, watchee: 24 }; // drawn wordmark height in px, as on the hub cards
+  const ICONS = { clipee: '/support/assets/clipee-v1.svg', peekee: '/support/assets/peekee.svg', findee: '/support/assets/findee-v1.svg', backee: '/support/assets/backee-v1.svg', removee: '/support/assets/removee-v1.svg', watchee: '/support/assets/watchee-v1.svg', upsee: '/support/assets/upsee-v1.svg' };
+  const WORDMARKS = { clipee: 33, peekee: 33, findee: 33, backee: 24, removee: 33, watchee: 24, upsee: 23.25 }; // drawn wordmark height in px, as on the hub cards
   const NAMES = {
     S1: 'Size on your disk once installed',
     R1: 'Processor time while it waits (per quiet minute)',
